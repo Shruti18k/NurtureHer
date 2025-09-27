@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - NurtureHer</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard-container {
+      max-width: 1100px;
+      margin: 5rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(165, 56, 96, 0.2);
+    }
+
+    .dashboard-container h2 {
+      text-align: center;
+      color: #a53860;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-section label {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .input-section input {
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    button {
+      background: #a53860;
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 1rem;
+      display: block;
+    }
+
+    button:hover {
+      background: #90234e;
+    }
+
+    .results {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #fce4ec;
+      border-radius: 10px;
+    }
+
+    .calendar {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .calendar div {
+      padding: 1rem;
+      text-align: center;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .period { background: #f48fb1; color: #fff; }
+    .ovulation { background: #81d4fa; color: #fff; }
+    .luteal { background: #aed581; color: #fff; }
+    .normal { background: #f5f5f5; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <img src="img2.jpeg" alt="logo" class="nav-logo" />
+    <span class="nav-name">NurtureHer</span>
+  </div>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="review.html">Reviews</a>
+  </div>
+</nav>
+
+<!-- Dashboard -->
+<div class="dashboard-container">
+  <h2>Your Cycle Dashboard</h2>
+
+  <div class="input-section">
+    <div>
+      <label>First Day of Last Period:</label>
+      <input type="date" id="lastPeriod">
+    </div>
+    <div>
+      <label>Cycle Length (days):</label>
+      <input type="number" id="cycleLength" value="28">
+    </div>
+    <div>
+      <label>Period Duration (days):</label>
+      <input type="number" id="periodDuration" value="5">
+    </div>
+    <div>
+      <label>Mood Swings (optional):</label>
+      <input type="text" id="mood">
+    </div>
+    <div>
+      <label>Cravings (optional):</label>
+      <input type="text" id="cravings">
+    </div>
+    <div>
+      <label>Weight (optional):</label>
+      <input type="number" id="weight">
+    </div>
+  </div>
+
+  <button onclick="calculateCycle()">Calculate</button>
+
+  <div class="results" id="results"></div>
+
+  <div class="calendar" id="calendar"></div>
+</div>
+
+<script>
+  function calculateCycle() {
+    const lastPeriod = new Date(document.getElementById("lastPeriod").value);
+    const cycleLength = parseInt(document.getElementById("cycleLength").value);
+    const periodDuration = parseInt(document.getElementById("periodDuration").value);
+
+    if (!lastPeriod || isNaN(cycleLength) || isNaN(periodDuration)) {
+      document.getElementById("results").innerHTML = "<p>Please fill in all required fields.</p>";
+      return;
+    }
+
+    // Calculate phases
+    let ovulationDay = new Date(lastPeriod);
+    ovulationDay.setDate(ovulationDay.getDate() + cycleLength - 14);
+
+    let lutealStart = new Date(ovulationDay);
+    lutealStart.setDate(lutealStart.getDate() + 1);
+
+    let nextPeriod = new Date(lastPeriod);
+    nextPeriod.setDate(nextPeriod.getDate() + cycleLength);
+
+    document.getElementById("results").innerHTML = `
+      <h3>Cycle Insights</h3>
+      <p>Next Period Date: <strong>${nextPeriod.toDateString()}</strong></p>
+      <p>Ovulation Phase: <strong>${ovulationDay.toDateString()}</strong></p>
+      <p>Luteal Phase Starts: <strong>${lutealStart.toDateString()}</strong></p>
+    `;
+
+    // Render 1-month calendar
+    const calendar = document.getElementById("calendar");
+    calendar.innerHTML = "";
+    let today = new Date(lastPeriod);
+    for (let i = 0; i < cycleLength; i++) {
+      let day = new Date(lastPeriod);
+      day.setDate(lastPeriod.getDate() + i);
+
+      let phaseClass = "normal";
+      if (i < periodDuration) phaseClass = "period";
+      else if (day.toDateString() === ovulationDay.toDateString()) phaseClass = "ovulation";
+      else if (day >= lutealStart && day < nextPeriod) phaseClass = "luteal";
+
+      calendar.innerHTML += `<div class="${phaseClass}">${day.getDate()}<br>${day.toLocaleString('default',{month:'short'})}</div>`;
+    }
+  }
+</script>
+
+</body>
+</html>

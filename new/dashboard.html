@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - NurtureHer</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Dashboard styles */
+    .dashboard-container {
+      max-width: 1100px;
+      margin: 5rem auto 2rem;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 20px rgba(165, 56, 96, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: #a53860;
+      margin-bottom: 1rem;
+    }
+
+    .result-text {
+      background: #f9f4f7;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+      color: #333;
+      border-left: 5px solid #a53860;
+    }
+
+    /* Diet List styling */
+    #dietList {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    #dietList li {
+      background: #fff0f5;
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.6rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-left: 4px solid #a53860;
+    }
+
+    .risk-high { color: #d9534f; font-weight: bold; }
+    .risk-medium { color: #f0ad4e; font-weight: bold; }
+    .risk-low { color: #5cb85c; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <img src="img2.jpeg" alt="logo" class="nav-logo" />
+    <span class="nav-name">NurtureHer</span>
+  </div>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="products.html">Products</a>
+    <a href="doctors.html">Special Doctor</a>
+    <a href="review.html">Reviews</a>
+  </div>
+  <div class="hamburger-container">
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+</nav>
+
+<!-- Dashboard -->
+<section class="dashboard-container">
+  
+  <!-- Period Health -->
+  <div class="card">
+    <h3>Period Health Overview</h3>
+    <div class="result-text">Cycle Regularity: <span class="risk-low">Regular (28–30 days)</span></div>
+    <div class="result-text">Flow Intensity: Moderate – healthy range</div>
+    <div class="result-text">Pain Level: Mild cramps, manageable</div>
+    <div class="result-text">Overall Health: <span class="risk-low">Stable</span></div>
+
+    <h3 style="margin-top:1.5rem;">Insights 🌸</h3>
+    <div class="result-text">✅ Your cycles are consistent, which is a positive indicator of reproductive health.</div>
+    <div class="result-text">🌸 Balanced flow patterns suggest no hormonal imbalance.</div>
+    <div class="result-text">💡 Keep track of lifestyle, stress, and nutrition to maintain stability.</div>
+  </div>
+
+  <!-- Diet Section -->
+  <div class="card" id="dietCard">
+    <h3>Healthy Diet Recommendations 🥗</h3>
+    <ul id="dietList"></ul>
+  </div>
+
+  <!-- Risk Section with Pie Chart -->
+  <div class="card">
+    <h3>PCOS / PCOD Risk</h3>
+    <canvas id="riskChart" style="max-width:300px; margin: auto;"></canvas>
+    <div class="result-text">Risk Assessment: <span class="risk-low">Low</span></div>
+    <div class="result-text">Key Symptoms: No major irregularities reported</div>
+    <div class="result-text">Recommendation: Continue healthy lifestyle</div>
+  </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Nurture Her</h3>
+      <p>Inclusive menstrual health platform designed for autistic women. Empowering better health through understanding and personalized care.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a><br>
+      <a href="features.html">Features</a><br>
+      <a href="about.html">About</a><br>
+      <a href="resources.html">Resources</a><br>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-section">
+      <h3>Support</h3>
+      <a href="help.html">Help Center</a><br>
+      <a href="community.html">Community Forum</a><br>
+      <a href="contact.html">Contact Support</a><br>
+      <a href="accessibility.html">Accessibility</a>
+    </div>
+    <div class="footer-section">
+      <h3>Connect</h3>
+      <p>Email: support@nurtureher.com</p>
+      <p>Phone: 1-800-NURTURE</p>
+      <p>Available 24/7 for support</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Nurture Her. All rights reserved. Built with care for the neurodivergent community.</p>
+  </div>
+</footer>
+
+<script>
+  // Pie Chart for Risk
+  const ctx = document.getElementById('riskChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+      datasets: [{
+        data: [70, 20, 10], // Example data
+        backgroundColor: ['#5cb85c', '#f0ad4e', '#d9534f'],
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'bottom'
+        }
+      }
+    }
+  });
+
+  // Generate diet recommendations
+  function generateDietRecommendations(data) {
+    let recommendations = [];
+
+    if (data.flow === "heavy") {
+      recommendations.push("🥩 Eat iron-rich foods like spinach, beetroot, and red lentils.");
+      recommendations.push("🍊 Include vitamin C fruits (orange, lemon) to boost iron absorption.");
+    }
+
+    if (data.flow === "light") {
+      recommendations.push("🥛 Add calcium-rich foods like milk, cheese, and almonds.");
+    }
+
+    if (data.pain === "yes") {
+      recommendations.push("🍵 Drink ginger or chamomile tea to reduce cramps.");
+      recommendations.push("🥦 Include anti-inflammatory foods like broccoli and turmeric.");
+    }
+
+    if (data.symptoms && data.symptoms.includes("bloating")) {
+      recommendations.push("💧 Drink more water and avoid carbonated drinks.");
+    }
+
+    if (data.symptoms && data.symptoms.includes("fatigue")) {
+      recommendations.push("🍌 Eat bananas, nuts, and whole grains for long-lasting energy.");
+    }
+
+    recommendations.push("💧 Stay hydrated – drink at least 2–3 liters of water daily.");
+    recommendations.push("🍎 Eat balanced meals with fruits, vegetables, and lean proteins.");
+
+    return recommendations;
+  }
+
+  // Example: simulate user data
+  let userData = {
+    flow: "heavy",
+    pain: "yes",
+    symptoms: ["bloating", "fatigue"]
+  };
+
+  let dietList = document.getElementById("dietList");
+  let dietSuggestions = generateDietRecommendations(userData);
+
+  dietSuggestions.forEach(item => {
+    let li = document.createElement("li");
+    li.textContent = item;
+    dietList.appendChild(li);
+  });
+</script>
+
+</body>
+</html>
+
+
+

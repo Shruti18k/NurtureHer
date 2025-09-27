@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NurtureHer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="img2.jpeg" alt="logo" class="nav-logo" />
+      <span class="nav-name">NurtureHer</span>
+    </div>
+
+    <div class="menu" id="menu">
+      <a href="../index.html" class="active">Home</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="products.html">Products</a>
+      
+      <a href="review.html">Reviews</a>
+      <a href="exercise.html">Exercise</a>
+    </div>
+
+    <div class="hamburger-container">
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Track Your Menstrual Health</h1>
+      <p>Manage your cycle, PCOS/PCOD, and get personalized insights tailored for neurodivergent individuals.</p>
+      <div class="hero-buttons">
+        <a href="dashboards.html" class="btn-primary" id="startTracking">Start Tracking</a>
+
+       <button id="detectBtn" class="btn-secondary">Detect PCOS/PCOD</button>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Questionnaire Modal -->
+  <div id="questionnaireModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2>Health Questionnaire</h2>
+      <form id="questionnaireForm">
+
+        <!-- 1. Age -->
+        <label>1. Your age?</label>
+        <input type="number" name="age" min="10" max="60" required>
+
+        <!-- 2. Date of Birth -->
+        <label>2. Date of Birth</label>
+        <input type="date" name="dob" required>
+
+        <!-- 3. Period duration -->
+        <label>3. Period duration?</label>
+        <select name="periodDuration" required>
+          <option value="">-- Select --</option>
+          <option value="1-3">1-3 days</option>
+          <option value="4-6">4-6 days</option>
+          <option value="7-10">7-10 days</option>
+          <option value="11-15">11-15 days</option>
+        </select>
+
+        <!-- 4. Cycle regularity -->
+        <label>4. Cycle regularity?</label>
+        <select name="regularity" required>
+          <option value="">-- Select --</option>
+          <option value="regular">Regular</option>
+          <option value="irregular">Irregular</option>
+        </select>
+
+        <!-- 5. Flow intensity -->
+        <label>5. Flow intensity?</label>
+        <select name="flow" required>
+          <option value="">-- Select --</option>
+          <option value="light">Light</option>
+          <option value="medium">Medium</option>
+          <option value="heavy">Heavy</option>
+        </select>
+
+        <!-- 6. Pain / cramps -->
+        <label>6. Pain or cramps?</label>
+        <select name="pain" required>
+          <option value="">-- Select --</option>
+          <option value="none">None</option>
+          <option value="mild">Mild</option>
+          <option value="severe">Severe</option>
+        </select>
+
+        <!-- 7. Symptoms outside periods -->
+        <label>7. Symptoms outside periods:</label>
+        <div>
+          <label><input type="checkbox" name="symptoms" value="acne"> Acne</label><br>
+          <label><input type="checkbox" name="symptoms" value="hairfall"> Hair fall</label><br>
+          <label><input type="checkbox" name="symptoms" value="weightgain"> Weight gain</label><br>
+          <label><input type="checkbox" name="symptoms" value="mood"> Mood swings</label><br>
+          <label><input type="checkbox" name="symptoms" value="none"> None</label>
+        </div>
+
+        <!-- 8. Family history -->
+        <label>8. Family history of hormonal issues?</label>
+        <select name="familyHistory" required>
+          <option value="">-- Select --</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unknown">Not sure</option>
+        </select>
+
+        <!-- Submit button (no duplicate ID!) -->
+        <button type="submit" class="btn-primary">Submit</button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Nurture Her</h3>
+        <p>Inclusive menstrual health platform designed for autistic women. Empowering better health through understanding and personalized care.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a><br>
+        <a href="features.html">Features</a><br>
+        <a href="about.html">About</a><br>
+        <a href="resources.html">Resources</a><br>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <a href="help.html">Help Center</a><br>
+        <a href="community.html">Community Forum</a><br>
+        <a href="contact.html">Contact Support</a><br>
+        <a href="accessibility.html">Accessibility</a>
+      </div>
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <p>Email: support@nurtureher.com</p>
+        <p>Phone: 1-800-NURTURE</p>
+        <p>Available 24/7 for support</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Nurture Her. All rights reserved. Built with care for the neurodivergent community.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

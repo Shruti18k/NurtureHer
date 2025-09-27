@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us - NurtureHer</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+        
+    --primary-purple: #a53860;
+    --light-purple: #d18ba6;
+    --soft-pink: #f4c2c2;
+    --pale-pink: #faf0f0;
+    --white: #ffffff;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --border-light: #e8e8e8;
+    --transition-speed: 0.3s;
+}
+    
+    .about-container {
+      max-width: 1100px;
+      margin: 5rem auto 2rem;
+      padding: 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .about-header {
+      text-align: center;
+      color: #a53860;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 5px 20px rgba(165, 56, 96, 0.2);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .about-card img {
+      max-width: 200px;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .about-card h3 {
+      color: #a53860;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-card p {
+      color: #333;
+      line-height: 1.5;
+      
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <img src="img2.jpeg" alt="logo" class="nav-logo" />
+    <span class="nav-name">NurtureHer</span>
+  </div>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="products.html">Products</a>
+    
+    <a href="review.html">Reviews</a>
+    <a href="exercise.html">Exercises</a>
+  </div>
+  <div class="hamburger-container">
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+</nav>
+
+<!-- About Us Content -->
+<section class="about-container">
+  <h2 class="about-header">About NurtureHer</h2>
+
+  <div class="about-content">
+    <div class="about-card">
+      <img src="about1.jpeg" alt="Mission Illustration">
+
+
+      <h3>Our Mission</h3>
+      <p>We aim to empower autistic women by providing an inclusive menstrual health platform that educates, supports, and guides them to better understand their cycles and wellbeing.</p>
+    </div>
+
+    <div class="about-card">
+      <img src="about2.jpeg" alt="Vision Illustration">
+
+
+      <h3>Our Vision</h3>
+      <p>To create a world where menstrual health is understood, normalized, and accessible for all women, with personalized support and guidance for neurodivergent individuals.</p>
+    </div>
+
+    <div class="about-card">
+      <img src="about3.jpeg" alt="Values Illustration">
+
+      <h3>Our Values</h3>
+      <p>Inclusivity, empathy, accessibility, and education are at the heart of NurtureHer, ensuring every user feels supported and empowered.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Nurture Her</h3>
+      <p>Inclusive menstrual health platform designed for autistic women. Empowering better health through understanding and personalized care.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a><br>
+      <a href="features.html">Features</a><br>
+      <a href="aboutus.html">About Us</a><br>
+      <a href="resources.html">Resources</a><br>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-section">
+      <h3>Support</h3>
+      <a href="help.html">Help Center</a><br>
+      <a href="community.html">Community Forum</a><br>
+      <a href="contact.html">Contact Support</a><br>
+      <a href="accessibility.html">Accessibility</a>
+    </div>
+    <div class="footer-section">
+      <h3>Connect</h3>
+      <p>Email: support@nurtureher.com</p>
+      <p>Phone: 1-800-NURTURE</p>
+      <p>Available 24/7 for support</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Nurture Her. All rights reserved. Built with care for the neurodivergent community.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+

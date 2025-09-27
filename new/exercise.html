@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercises - NurtureHer</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .exercise-container {
+      max-width: 1100px;
+      margin: 5rem auto 2rem;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .exercise-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 20px rgba(165, 56, 96, 0.2);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .exercise-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .exercise-card h3 {
+      color: #a53860;
+      margin-bottom: 0.5rem;
+    }
+
+    .exercise-card p {
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    .exercise-card a {
+      display: inline-block;
+      background: #a53860;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .exercise-card a:hover {
+      background: #87284d;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <img src="img2.jpeg" alt="logo" class="nav-logo" />
+    <span class="nav-name">NurtureHer</span>
+  </div>
+  <div class="menu" id="menu">
+    <a href="index.html">Home</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="products.html">Products</a>
+
+    <a href="review.html">Reviews</a>
+    <a href="exercise.html">Exercises</a>
+  </div>
+  <div class="hamburger-container">
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+</nav>
+
+<!-- Exercises Section -->
+<section class="exercise-container">
+  <div class="exercise-card">
+    <img src="yogafinal.png" alt="Yoga for Period Cramps">
+    <h3>Yoga for Period Cramps</h3>
+    <p>A gentle yoga routine to relieve menstrual cramps and improve circulation.</p>
+    <a href="https://www.youtube.com/watch?v=FnvoU0-wcy0" target="_blank">Watch on YouTube</a>
+  </div>
+
+  <div class="exercise-card">
+    <img src="back.jpeg" alt="Lower Back Stretches">
+    <h3>Lower Back Stretches</h3>
+    <p>Simple stretches to reduce lower back pain during periods.</p>
+    <a href="https://www.youtube.com/watch?v=sgO7BK6fxK4" target="_blank">Watch on YouTube</a>
+  </div>
+
+  <div class="exercise-card">
+    <img src="pilate.jpeg" alt="Pilates for Menstrual Relief">
+    <h3>Pilates for Menstrual Relief</h3>
+    <p>Pilates exercises targeting core and hip muscles to ease discomfort.</p>
+    <a href="https://www.youtube.com/watch?v=Y8m0HjV3eqw" target="_blank">Watch on YouTube</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Nurture Her</h3>
+      <p>Inclusive menstrual health platform designed for autistic women. Empowering better health through understanding and personalized care.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a><br>
+      <a href="features.html">Features</a><br>
+      <a href="aboutus.html">About Us</a><br>
+      <a href="resources.html">Resources</a><br>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-section">
+      <h3>Support</h3>
+      <a href="help.html">Help Center</a><br>
+      <a href="community.html">Community Forum</a><br>
+      <a href="contact.html">Contact Support</a><br>
+      <a href="accessibility.html">Accessibility</a>
+    </div>
+    <div class="footer-section">
+      <h3>Connect</h3>
+      <p>Email: support@nurtureher.com</p>
+      <p>Phone: 1-800-NURTURE</p>
+      <p>Available 24/7 for support</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Nurture Her. All rights reserved. Built with care for the neurodivergent community.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
